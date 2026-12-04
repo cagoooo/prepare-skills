@@ -13,3 +13,15 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost' && locatio
   const check=()=>reg.update().catch(()=>{}); setInterval(check,1800000); document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()}); window.addEventListener('online',check);
  }).catch(()=>{});
 }
+
+const copyButton = document.getElementById('copy-example');
+const copyStatus = document.getElementById('copy-status');
+copyButton?.addEventListener('click', async () => {
+ const text = document.getElementById('example-text').textContent.trim();
+ try {
+  await navigator.clipboard.writeText(text);
+  copyStatus.textContent = '已複製，可以貼到 AI 對話中。';
+ } catch {
+  copyStatus.textContent = '無法自動複製，請選取上方文字後複製。';
+ }
+});
