@@ -25,3 +25,22 @@ copyButton?.addEventListener('click', async () => {
   copyStatus.textContent = '無法自動複製，請選取上方文字後複製。';
  }
 });
+
+// 下載與開啟技能頁必須在同一次使用者點擊內執行，才不易被瀏覽器攔截。
+const geminiSkillUrl = 'https://gemini.google.com/customize/skills';
+document.querySelectorAll('a[download="SKILL.md"]').forEach(link => {
+ link.addEventListener('click', () => {
+  window.open(geminiSkillUrl, '_blank', 'noopener,noreferrer');
+  let notice = document.getElementById('download-notice');
+  if (!notice) {
+   notice = document.createElement('div');
+   notice.id = 'download-notice';
+   notice.setAttribute('role', 'status');
+   notice.innerHTML = '<strong>技能檔開始下載，正在開啟 Gemini 技能頁。</strong><span>在新分頁選「建立 → 上傳」，選擇剛下載的 SKILL.md。沒看到新分頁？<a href="https://gemini.google.com/customize/skills" target="_blank" rel="noopener noreferrer">手動開啟技能頁 ↗</a></span><button type="button" aria-label="關閉提示">✕</button>';
+   document.body.appendChild(notice);
+   notice.querySelector('button').addEventListener('click', () => notice.remove());
+  }
+  clearTimeout(notice.dismissTimer);
+  notice.dismissTimer = setTimeout(() => notice.remove(), 10000);
+ });
+});
